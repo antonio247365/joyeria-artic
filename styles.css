@@ -1,0 +1,435 @@
+/* ===== VARIABLES DE COLOR ===== */
+:root {
+    --rosa: #b76e79;
+    --rosa-oscuro: #9d5561;
+    --fondo: #fff8f0;
+    --tarjeta: #ffffff;
+    --texto: #333333;
+    --texto-suave: #777777;
+    --verde-whatsapp: #25d366;
+    --verde-oscuro: #1eb856;
+    --borde-foto: #f3e2d8;
+    --sombra: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fondo: #221a1c;
+        --tarjeta: #32262a;
+        --texto: #f3e9e4;
+        --texto-suave: #c9b3ab;
+        --borde-foto: #4a353b;
+        --sombra: 0 4px 15px rgba(0, 0, 0, 0.45);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+
+h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: var(--rosa);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header h1 svg {
+    flex: none;
+}
+
+header nav {
+    display: flex;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 8px;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+header nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== CONTENEDOR ===== */
+.contenedor {
+    padding: 0 20px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ===== CARRITO ===== */
+.carrito {
+    background: var(--tarjeta);
+    padding: 24px;
+    border-radius: 15px;
+    margin: 0 auto 30px;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+.carrito h2 {
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.contador {
+    background: var(--rosa);
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 50%;
+    display: inline-block;
+    padding: 0 4px;
+}
+
+#listaCarrito {
+    list-style: none;
+    margin-bottom: 6px;
+}
+
+#listaCarrito li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--borde-foto);
+    text-align: left;
+}
+
+.item-nombre {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.item-nombre small {
+    color: var(--texto-suave);
+    display: block;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-cantidad {
+    background: var(--rosa);
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.cantidad-num {
+    min-width: 22px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-quitar {
+    background: transparent;
+    color: var(--rosa);
+    width: auto;
+    padding: 8px 10px;
+    min-height: 38px;
+    font-size: 0.85rem;
+    text-decoration: underline;
+}
+
+.btn-quitar:hover {
+    opacity: 1;
+    color: var(--rosa-oscuro);
+}
+
+.sin-productos {
+    color: var(--texto-suave);
+    padding: 8px 0 4px;
+}
+
+.total {
+    font-size: 1.15rem;
+    margin: 14px 0 4px;
+}
+
+.aviso {
+    display: none;
+    background: #fdecec;
+    color: #a33b3b;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 14px;
+    font-size: 0.92rem;
+}
+
+.aviso.visible {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    .aviso {
+        background: #4a2b2b;
+        color: #ffb3b3;
+    }
+}
+
+/* ===== BOTONES GENERALES ===== */
+button {
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    min-height: 44px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: opacity 0.3s, background 0.3s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.boton-whatsapp {
+    background: var(--verde-whatsapp);
+    width: 100%;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.boton-whatsapp:hover {
+    background: var(--verde-oscuro);
+    opacity: 1;
+}
+
+.boton-vaciar {
+    background: #999999;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ===== CATÁLOGO ===== */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    background: var(--tarjeta);
+    border-radius: 15px;
+    padding: 0 22px 24px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    transition: box-shadow 0.35s ease;
+}
+
+.tarjeta:hover {
+    box-shadow: 0 12px 28px rgba(183, 110, 121, 0.28);
+}
+
+/* ============================================================
+   HOVER EN LAS IMÁGENES
+   El truco tiene 2 partes:
+   1) .foto-wrap recorta la foto (overflow: hidden), así al
+      crecer no se sale de la tarjeta.
+   2) Al pasar el mouse sobre la tarjeta, la foto se agranda
+      con transform: scale() y la animación la da transition.
+   ============================================================ */
+.foto-wrap {
+    margin: 0 -22px 16px;
+    height: 215px;
+    overflow: hidden;
+    position: relative;
+    background: #ffffff;
+}
+
+.foto-producto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+/* El hover también se activa con el teclado (focus) y al tocar en celular (active) */
+.tarjeta:hover .foto-producto,
+.tarjeta:focus-within .foto-producto,
+.tarjeta:active .foto-producto {
+    transform: scale(1.13) rotate(1deg);
+    filter: brightness(1.06);
+}
+
+/* Brillo que cruza la foto al pasar el mouse */
+.foto-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.tarjeta:hover .foto-wrap::after,
+.tarjeta:focus-within .foto-wrap::after {
+    left: 130%;
+}
+
+.tarjeta h2 {
+    color: var(--texto);
+    margin: 8px 0 10px;
+    font-size: 1.2rem;
+}
+
+.descripcion {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.precio {
+    color: var(--rosa);
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btnAgregar {
+    background: var(--rosa);
+    width: 100%;
+}
+
+.btnAgregar:hover {
+    background: var(--rosa-oscuro);
+    opacity: 1;
+}
+
+.btnAgregar.agregado {
+    background: var(--verde-oscuro);
+}
+
+/* ===== CONTACTO / PIE ===== */
+footer {
+    text-align: center;
+    padding: 34px 20px 44px;
+    color: var(--texto-suave);
+}
+
+footer h2 {
+    color: var(--texto);
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+footer p {
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+.boton-contacto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--verde-whatsapp);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 26px;
+    min-height: 44px;
+    border-radius: 30px;
+    transition: background 0.3s;
+}
+
+.boton-contacto:hover {
+    background: var(--verde-oscuro);
+}
+
+/* ===== DISEÑO PARA CELULAR ===== */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    header nav a {
+        margin: 0 4px;
+    }
+
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+
+    .foto-wrap {
+        height: 250px;
+    }
+}
+
+/* Si la persona prefiere menos movimiento, se apaga el zoom */
+@media (prefers-reduced-motion: reduce) {
+    .foto-producto,
+    .foto-wrap::after,
+    .tarjeta,
+    button,
+    header nav a {
+        transition: none;
+    }
+
+    .tarjeta:hover .foto-producto,
+    .tarjeta:focus-within .foto-producto,
+    .tarjeta:active .foto-producto {
+        transform: none;
+    }
+}
